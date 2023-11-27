@@ -101,3 +101,58 @@ body {
   font-size: 12px;
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
 }
+
+/* windows */
+.window {
+  position: absolute;
+  width: 340px;
+  background-color: #ffffff;
+  border: 1px solid #34495e;
+  border-radius: 5px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.hidden {
+  display: none;
+}
+
+.title-bar {
+  background-color: #2c3e50;
+  color: #fff;
+  padding: 8px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: move;
+  font-size: 14px;
+}
+
+.win-controls button {
+  width: 24px;
+  height: 22px;
+  border: none;
+  border-radius: 3px;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 4px;
+}
+
+.min-btn {
+  background-color: #7f8c8d;
+}
+
+.close-btn {
+  background-color: #e74c3c;
+}
+
+.window-body {
+  padding: 15px;
+  font-size: 14px;
+  color: #222;
+}
+
+.window-body p {
+  margin-bottom: 8px;
+}
