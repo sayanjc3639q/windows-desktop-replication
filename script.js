@@ -34,4 +34,28 @@ for (let i = 0; i < windows.length; i++) {
     e.stopPropagation();
     win.classList.add("hidden");
   });
+
+  // make window draggable
+  const titleBar = win.querySelector(".title-bar");
+  let isDragging = false;
+  let offsetX = 0;
+  let offsetY = 0;
+
+  titleBar.addEventListener("mousedown", function (e) {
+    if (e.target.tagName === "BUTTON") return;
+    isDragging = true;
+    offsetX = e.clientX - win.offsetLeft;
+    offsetY = e.clientY - win.offsetTop;
+    bringToFront(win);
+  });
+
+  document.addEventListener("mousemove", function (e) {
+    if (!isDragging) return;
+    win.style.left = e.clientX - offsetX + "px";
+    win.style.top = e.clientY - offsetY + "px";
+  });
+
+  document.addEventListener("mouseup", function () {
+    isDragging = false;
+  });
 }
