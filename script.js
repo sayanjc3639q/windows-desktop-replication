@@ -1,8 +1,37 @@
 let topZIndex = 10;
+const taskbarApps = document.getElementById("taskbarApps");
+const openWindows = {};
 
 function bringToFront(win) {
   topZIndex++;
   win.style.zIndex = topZIndex;
+}
+
+function addTaskbarButton(id, title) {
+  if (openWindows[id]) return;
+
+  const btn = document.createElement("button");
+  btn.className = "task-btn";
+  btn.innerText = title;
+  btn.onclick = function () {
+    const win = document.getElementById(id);
+    if (win.classList.contains("hidden")) {
+      win.classList.remove("hidden");
+      bringToFront(win);
+    } else {
+      win.classList.add("hidden");
+    }
+  };
+
+  taskbarApps.appendChild(btn);
+  openWindows[id] = btn;
+}
+
+function removeTaskbarButton(id) {
+  if (openWindows[id]) {
+    openWindows[id].remove();
+    delete openWindows[id];
+  }
 }
 
 function openWindow(id) {
@@ -10,6 +39,8 @@ function openWindow(id) {
   if (!win) return;
   win.classList.remove("hidden");
   bringToFront(win);
+  const title = win.querySelector(".title-bar span").innerText;
+  addTaskbarButton(id, title);
 }
 
 // click desktop icon to open window
@@ -21,7 +52,7 @@ for (let i = 0; i < icons.length; i++) {
   });
 }
 
-// bring window to front on click and wire close button
+// wire window focus, minimize, close, and dragging
 const windows = document.querySelectorAll(".window");
 for (let i = 0; i < windows.length; i++) {
   const win = windows[i];
@@ -29,10 +60,17 @@ for (let i = 0; i < windows.length; i++) {
     bringToFront(win);
   });
 
+  const minBtn = win.querySelector(".min-btn");
+  minBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    win.classList.add("hidden");
+  });
+
   const closeBtn = win.querySelector(".close-btn");
   closeBtn.addEventListener("click", function (e) {
     e.stopPropagation();
     win.classList.add("hidden");
+    removeTaskbarButton(win.id);
   });
 
   // make window draggable

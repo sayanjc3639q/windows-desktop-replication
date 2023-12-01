@@ -53,6 +53,20 @@ body {
   margin-left: 12px;
 }
 
+.task-btn {
+  background-color: #34495e;
+  color: #fff;
+  border: none;
+  padding: 5px 12px;
+  border-radius: 3px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.task-btn:hover {
+  background-color: #4a6278;
+}
+
 #clock {
   font-size: 13px;
   padding: 0 8px;
