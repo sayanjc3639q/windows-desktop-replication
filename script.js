@@ -106,3 +106,18 @@ startBtn.addEventListener("click", function (e) {
   e.stopPropagation();
   startMenu.classList.toggle("hidden");
 });
+
+// live taskbar clock
+const clock = document.getElementById("clock");
+
+function updateClock() {
+  const now = new Date();
+  let hours = now.getHours();
+  let mins = now.getMinutes();
+  let h = hours < 10 ? "0" + hours : hours;
+  let m = mins < 10 ? "0" + mins : mins;
+  clock.innerText = h + ":" + m;
+}
+
+updateClock();
+setInterval(updateClock, 1000);
