@@ -97,3 +97,12 @@ for (let i = 0; i < windows.length; i++) {
     isDragging = false;
   });
 }
+
+// start menu toggle
+const startBtn = document.getElementById("startBtn");
+const startMenu = document.getElementById("startMenu");
+
+startBtn.addEventListener("click", function (e) {
+  e.stopPropagation();
+  startMenu.classList.toggle("hidden");
+});

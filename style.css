@@ -170,3 +170,42 @@ body {
 .window-body p {
   margin-bottom: 8px;
 }
+
+/* start menu */
+#startMenu {
+  position: fixed;
+  bottom: 40px;
+  left: 0;
+  width: 210px;
+  background-color: #243342;
+  color: #fff;
+  border-top-right-radius: 6px;
+  box-shadow: 2px -2px 10px rgba(0, 0, 0, 0.4);
+  padding: 10px;
+  z-index: 999;
+}
+
+.start-header {
+  font-weight: bold;
+  padding: 8px 10px;
+  border-bottom: 1px solid #3c5368;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+#startMenu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: #fff;
+  padding: 8px 10px;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+#startMenu button:hover {
+  background-color: #2980b9;
+}
