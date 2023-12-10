@@ -64,7 +64,25 @@
         </div>
       </div>
       <div class="window-body">
-        <p>Calculator</p>
+        <input type="text" id="miniCalcDisplay" readonly>
+        <div class="mini-calc-grid">
+          <button onclick="calcPress('7')">7</button>
+          <button onclick="calcPress('8')">8</button>
+          <button onclick="calcPress('9')">9</button>
+          <button onclick="calcPress('/')">/</button>
+          <button onclick="calcPress('4')">4</button>
+          <button onclick="calcPress('5')">5</button>
+          <button onclick="calcPress('6')">6</button>
+          <button onclick="calcPress('*')">*</button>
+          <button onclick="calcPress('1')">1</button>
+          <button onclick="calcPress('2')">2</button>
+          <button onclick="calcPress('3')">3</button>
+          <button onclick="calcPress('-')">-</button>
+          <button onclick="calcClear()">C</button>
+          <button onclick="calcPress('0')">0</button>
+          <button onclick="calcEqual()">=</button>
+          <button onclick="calcPress('+')">+</button>
+        </div>
       </div>
     </div>
 

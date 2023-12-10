@@ -121,3 +121,23 @@ function updateClock() {
 
 updateClock();
 setInterval(updateClock, 1000);
+
+// mini calculator
+const miniCalcDisplay = document.getElementById("miniCalcDisplay");
+
+function calcPress(val) {
+  miniCalcDisplay.value += val;
+}
+
+function calcClear() {
+  miniCalcDisplay.value = "";
+}
+
+function calcEqual() {
+  try {
+    if (miniCalcDisplay.value === "") return;
+    miniCalcDisplay.value = eval(miniCalcDisplay.value);
+  } catch (e) {
+    miniCalcDisplay.value = "Error";
+  }
+}

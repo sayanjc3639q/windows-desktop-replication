@@ -219,3 +219,32 @@ body {
   font-size: 13px;
   resize: vertical;
 }
+
+/* mini calculator */
+#miniCalcDisplay {
+  width: 100%;
+  padding: 8px;
+  font-size: 16px;
+  text-align: right;
+  margin-bottom: 8px;
+  border: 1px solid #ccc;
+  font-family: monospace;
+}
+
+.mini-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.mini-calc-grid button {
+  padding: 8px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  background-color: #f4f4f4;
+  cursor: pointer;
+}
+
+.mini-calc-grid button:hover {
+  background-color: #e0e0e0;
+}
