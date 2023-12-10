@@ -209,3 +209,13 @@ body {
 #startMenu button:hover {
   background-color: #2980b9;
 }
+
+#notepadText {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  resize: vertical;
+}
