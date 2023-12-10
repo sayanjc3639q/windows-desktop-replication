@@ -43,10 +43,18 @@ function openWindow(id) {
   addTaskbarButton(id, title);
 }
 
-// click desktop icon to open window
+// click to select icon, double-click to open window
 const icons = document.querySelectorAll(".icon");
 for (let i = 0; i < icons.length; i++) {
-  icons[i].addEventListener("click", function () {
+  icons[i].addEventListener("click", function (e) {
+    e.stopPropagation();
+    for (let j = 0; j < icons.length; j++) {
+      icons[j].classList.remove("selected");
+    }
+    this.classList.add("selected");
+  });
+
+  icons[i].addEventListener("dblclick", function () {
     const targetId = this.getAttribute("data-window");
     openWindow(targetId);
   });
