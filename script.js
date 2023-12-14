@@ -97,8 +97,12 @@ for (let i = 0; i < windows.length; i++) {
 
   document.addEventListener("mousemove", function (e) {
     if (!isDragging) return;
-    win.style.left = e.clientX - offsetX + "px";
-    win.style.top = e.clientY - offsetY + "px";
+    let newLeft = e.clientX - offsetX;
+    let newTop = e.clientY - offsetY;
+    if (newTop < 0) newTop = 0;
+    if (newLeft < 0) newLeft = 0;
+    win.style.left = newLeft + "px";
+    win.style.top = newTop + "px";
   });
 
   document.addEventListener("mouseup", function () {
@@ -113,6 +117,13 @@ const startMenu = document.getElementById("startMenu");
 startBtn.addEventListener("click", function (e) {
   e.stopPropagation();
   startMenu.classList.toggle("hidden");
+});
+
+document.addEventListener("click", function () {
+  startMenu.classList.add("hidden");
+  for (let i = 0; i < icons.length; i++) {
+    icons[i].classList.remove("selected");
+  }
 });
 
 // live taskbar clock
