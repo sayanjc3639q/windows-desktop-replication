@@ -162,8 +162,16 @@ body {
   background-color: #7f8c8d;
 }
 
+.min-btn:hover {
+  background-color: #95a5a6;
+}
+
 .close-btn {
   background-color: #e74c3c;
+}
+
+.close-btn:hover {
+  background-color: #c0392b;
 }
 
 .window-body {
