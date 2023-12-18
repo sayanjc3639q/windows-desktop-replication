@@ -27,84 +27,134 @@
       </div>
     </div>
 
-    <div id="pcWindow" class="window hidden" style="top: 60px; left: 160px;">
+    <div id="pcWindow" class="window hidden" style="top: 60px; left: 160px; width: 420px;">
       <div class="title-bar">
-        <span>This PC</span>
+        <div class="title-left">
+          <img src="assets/icons/pc.svg" alt="" class="title-icon">
+          <span>This PC</span>
+        </div>
         <div class="win-controls">
-          <button class="min-btn">-</button>
-          <button class="close-btn">X</button>
+          <button class="min-btn" title="Minimize">&#8212;</button>
+          <button class="max-btn" title="Maximize">&#9633;</button>
+          <button class="close-btn" title="Close">&#10005;</button>
         </div>
       </div>
+      <div class="explorer-bar">This PC &gt; Devices and drives</div>
       <div class="window-body">
-        <p><strong>Devices and drives</strong></p>
-        <p>Local Disk (C:) - 118 GB free of 256 GB</p>
-        <p>Data (D:) - 420 GB free of 500 GB</p>
+        <p class="section-label">Devices and drives (2)</p>
+        <div class="drive-list">
+          <div class="drive-item">
+            <div class="drive-title">Local Disk (C:)</div>
+            <div class="drive-bar"><div class="drive-used" style="width: 54%;"></div></div>
+            <div class="drive-info">118 GB free of 256 GB</div>
+          </div>
+          <div class="drive-item">
+            <div class="drive-title">Data (D:)</div>
+            <div class="drive-bar"><div class="drive-used" style="width: 16%;"></div></div>
+            <div class="drive-info">420 GB free of 500 GB</div>
+          </div>
+        </div>
       </div>
     </div>
 
     <div id="notepadWindow" class="window hidden" style="top: 100px; left: 220px;">
       <div class="title-bar">
-        <span>Notepad</span>
+        <div class="title-left">
+          <img src="assets/icons/notepad.svg" alt="" class="title-icon">
+          <span>Untitled - Notepad</span>
+        </div>
         <div class="win-controls">
-          <button class="min-btn">-</button>
-          <button class="close-btn">X</button>
+          <button class="min-btn" title="Minimize">&#8212;</button>
+          <button class="max-btn" title="Maximize">&#9633;</button>
+          <button class="close-btn" title="Close">&#10005;</button>
         </div>
       </div>
-      <div class="window-body">
-        <textarea id="notepadText" rows="8" placeholder="Type your notes here..."></textarea>
+      <div class="menu-strip">
+        <span>File</span>
+        <span>Edit</span>
+        <span>View</span>
+      </div>
+      <div class="window-body notepad-body">
+        <textarea id="notepadText" rows="9" placeholder="Type your notes here..."></textarea>
       </div>
     </div>
 
-    <div id="calcWindow" class="window hidden" style="top: 130px; left: 280px;">
+    <div id="calcWindow" class="window hidden" style="top: 130px; left: 280px; width: 300px;">
       <div class="title-bar">
-        <span>Calculator</span>
+        <div class="title-left">
+          <img src="assets/icons/calculator.svg" alt="" class="title-icon">
+          <span>Calculator</span>
+        </div>
         <div class="win-controls">
-          <button class="min-btn">-</button>
-          <button class="close-btn">X</button>
+          <button class="min-btn" title="Minimize">&#8212;</button>
+          <button class="max-btn" title="Maximize">&#9633;</button>
+          <button class="close-btn" title="Close">&#10005;</button>
         </div>
       </div>
       <div class="window-body">
-        <input type="text" id="miniCalcDisplay" readonly>
+        <input type="text" id="miniCalcDisplay" readonly placeholder="0">
         <div class="mini-calc-grid">
           <button onclick="calcPress('7')">7</button>
           <button onclick="calcPress('8')">8</button>
           <button onclick="calcPress('9')">9</button>
-          <button onclick="calcPress('/')">/</button>
+          <button class="op-btn" onclick="calcPress('/')">/</button>
           <button onclick="calcPress('4')">4</button>
           <button onclick="calcPress('5')">5</button>
           <button onclick="calcPress('6')">6</button>
-          <button onclick="calcPress('*')">*</button>
+          <button class="op-btn" onclick="calcPress('*')">*</button>
           <button onclick="calcPress('1')">1</button>
           <button onclick="calcPress('2')">2</button>
           <button onclick="calcPress('3')">3</button>
-          <button onclick="calcPress('-')">-</button>
-          <button onclick="calcClear()">C</button>
+          <button class="op-btn" onclick="calcPress('-')">-</button>
+          <button class="clear-btn" onclick="calcClear()">C</button>
           <button onclick="calcPress('0')">0</button>
-          <button onclick="calcEqual()">=</button>
-          <button onclick="calcPress('+')">+</button>
+          <button class="eq-btn" onclick="calcEqual()">=</button>
+          <button class="op-btn" onclick="calcPress('+')">+</button>
         </div>
       </div>
     </div>
 
     <div id="recycleWindow" class="window hidden" style="top: 160px; left: 340px;">
       <div class="title-bar">
-        <span>Recycle Bin</span>
+        <div class="title-left">
+          <img src="assets/icons/recycle.svg" alt="" class="title-icon">
+          <span>Recycle Bin</span>
+        </div>
         <div class="win-controls">
-          <button class="min-btn">-</button>
-          <button class="close-btn">X</button>
+          <button class="min-btn" title="Minimize">&#8212;</button>
+          <button class="max-btn" title="Maximize">&#9633;</button>
+          <button class="close-btn" title="Close">&#10005;</button>
         </div>
       </div>
+      <div class="explorer-bar">Recycle Bin</div>
       <div class="window-body">
-        <p>Recycle Bin is empty.</p>
+        <p class="empty-bin">This folder is empty.</p>
       </div>
     </div>
 
     <div id="startMenu" class="hidden">
-      <div class="start-header">User</div>
-      <button onclick="openWindow('pcWindow')">This PC</button>
-      <button onclick="openWindow('notepadWindow')">Notepad</button>
-      <button onclick="openWindow('calcWindow')">Calculator</button>
-      <button onclick="openWindow('recycleWindow')">Recycle Bin</button>
+      <div class="start-header">Pinned</div>
+      <div class="start-apps">
+        <button onclick="openWindow('pcWindow')">
+          <img src="assets/icons/pc.svg" alt="">
+          <span>This PC</span>
+        </button>
+        <button onclick="openWindow('notepadWindow')">
+          <img src="assets/icons/notepad.svg" alt="">
+          <span>Notepad</span>
+        </button>
+        <button onclick="openWindow('calcWindow')">
+          <img src="assets/icons/calculator.svg" alt="">
+          <span>Calculator</span>
+        </button>
+        <button onclick="openWindow('recycleWindow')">
+          <img src="assets/icons/recycle.svg" alt="">
+          <span>Recycle Bin</span>
+        </button>
+      </div>
+      <div class="start-footer">
+        <span>Sayan</span>
+      </div>
     </div>
   </div>
 
@@ -113,7 +163,10 @@
       <img src="assets/icons/windows.svg" alt="Windows" class="start-icon">
     </button>
     <div id="taskbarApps"></div>
-    <div id="clock">00:00</div>
+    <div id="clock">
+      <div id="clockTime">00:00</div>
+      <div id="clockDate">12/18/2023</div>
+    </div>
   </div>
   <script src="script.js"></script>
 </body>

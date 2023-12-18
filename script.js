@@ -7,12 +7,23 @@ function bringToFront(win) {
   win.style.zIndex = topZIndex;
 }
 
-function addTaskbarButton(id, title) {
+function addTaskbarButton(id, title, iconSrc) {
   if (openWindows[id]) return;
 
   const btn = document.createElement("button");
   btn.className = "task-btn";
-  btn.innerText = title;
+
+  if (iconSrc) {
+    const img = document.createElement("img");
+    img.src = iconSrc;
+    img.alt = "";
+    btn.appendChild(img);
+  }
+
+  const label = document.createElement("span");
+  label.innerText = title;
+  btn.appendChild(label);
+
   btn.onclick = function () {
     const win = document.getElementById(id);
     if (win.classList.contains("hidden")) {
@@ -39,8 +50,10 @@ function openWindow(id) {
   if (!win) return;
   win.classList.remove("hidden");
   bringToFront(win);
-  const title = win.querySelector(".title-bar span").innerText;
-  addTaskbarButton(id, title);
+  const title = win.querySelector(".title-left span").innerText;
+  const iconEl = win.querySelector(".title-icon");
+  const iconSrc = iconEl ? iconEl.getAttribute("src") : "";
+  addTaskbarButton(id, title, iconSrc);
 }
 
 // click to select icon, double-click to open window
@@ -60,7 +73,7 @@ for (let i = 0; i < icons.length; i++) {
   });
 }
 
-// wire window focus, minimize, close, and dragging
+// wire window focus, minimize, maximize, close, and dragging
 const windows = document.querySelectorAll(".window");
 for (let i = 0; i < windows.length; i++) {
   const win = windows[i];
@@ -74,10 +87,17 @@ for (let i = 0; i < windows.length; i++) {
     win.classList.add("hidden");
   });
 
+  const maxBtn = win.querySelector(".max-btn");
+  maxBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    win.classList.toggle("maximized");
+  });
+
   const closeBtn = win.querySelector(".close-btn");
   closeBtn.addEventListener("click", function (e) {
     e.stopPropagation();
     win.classList.add("hidden");
+    win.classList.remove("maximized");
     removeTaskbarButton(win.id);
   });
 
@@ -89,6 +109,7 @@ for (let i = 0; i < windows.length; i++) {
 
   titleBar.addEventListener("mousedown", function (e) {
     if (e.target.tagName === "BUTTON") return;
+    if (win.classList.contains("maximized")) return;
     isDragging = true;
     offsetX = e.clientX - win.offsetLeft;
     offsetY = e.clientY - win.offsetTop;
@@ -127,15 +148,13 @@ document.addEventListener("click", function () {
 });
 
 // live taskbar clock
-const clock = document.getElementById("clock");
+const clockTime = document.getElementById("clockTime");
+const clockDate = document.getElementById("clockDate");
 
 function updateClock() {
   const now = new Date();
-  let hours = now.getHours();
-  let mins = now.getMinutes();
-  let h = hours < 10 ? "0" + hours : hours;
-  let m = mins < 10 ? "0" + mins : mins;
-  clock.innerText = h + ":" + m;
+  clockTime.innerText = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  clockDate.innerText = now.toLocaleDateString();
 }
 
 updateClock();
