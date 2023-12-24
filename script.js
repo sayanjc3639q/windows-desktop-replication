@@ -179,3 +179,51 @@ function calcEqual() {
     miniCalcDisplay.value = "Error";
   }
 }
+
+// mini browser
+const browserUrl = document.getElementById("browserUrl");
+const browserFrame = document.getElementById("browserFrame");
+const browserGoBtn = document.getElementById("browserGoBtn");
+const browserBackBtn = document.getElementById("browserBackBtn");
+const browserRefreshBtn = document.getElementById("browserRefreshBtn");
+const browserHomeBtn = document.getElementById("browserHomeBtn");
+
+const browserHistory = ["https://en.wikipedia.org/wiki/Windows_10"];
+
+function navigateTo(url) {
+  let target = url.trim();
+  if (target === "") return;
+  if (!target.startsWith("http://") && !target.startsWith("https://")) {
+    target = "https://" + target;
+  }
+  browserUrl.value = target;
+  browserFrame.src = target;
+  browserHistory.push(target);
+}
+
+browserGoBtn.addEventListener("click", function () {
+  navigateTo(browserUrl.value);
+});
+
+browserUrl.addEventListener("keydown", function (e) {
+  if (e.key === "Enter") {
+    navigateTo(browserUrl.value);
+  }
+});
+
+browserBackBtn.addEventListener("click", function () {
+  if (browserHistory.length > 1) {
+    browserHistory.pop();
+    const prev = browserHistory[browserHistory.length - 1];
+    browserUrl.value = prev;
+    browserFrame.src = prev;
+  }
+});
+
+browserRefreshBtn.addEventListener("click", function () {
+  browserFrame.src = browserUrl.value;
+});
+
+browserHomeBtn.addEventListener("click", function () {
+  navigateTo("https://en.wikipedia.org/wiki/Windows_10");
+});

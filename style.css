@@ -402,3 +402,50 @@ body {
 .mini-calc-grid .clear-btn {
   background-color: #fce4e4;
 }
+
+/* browser */
+.browser-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background-color: #f3f3f3;
+  border-bottom: 1px solid #ddd;
+}
+
+.browser-toolbar button {
+  padding: 5px 9px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.browser-toolbar button:hover {
+  background-color: #e8e8e8;
+}
+
+#browserUrl {
+  flex: 1;
+  padding: 5px 10px;
+  border: 1px solid #ccc;
+  border-radius: 16px;
+  font-size: 13px;
+}
+
+.browser-body {
+  padding: 0;
+  height: 360px;
+}
+
+.window.maximized .browser-body {
+  height: calc(100vh - 115px);
+}
+
+#browserFrame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background-color: #fff;
+}
