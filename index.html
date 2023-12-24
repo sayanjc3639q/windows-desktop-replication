@@ -25,6 +25,10 @@
         <img src="assets/icons/recycle.svg" alt="Recycle Bin" class="icon-img">
         <span>Recycle Bin</span>
       </div>
+      <div class="icon" data-window="browserWindow">
+        <img src="assets/icons/browser.svg" alt="Browser" class="icon-img">
+        <span>Browser</span>
+      </div>
     </div>
 
     <div id="pcWindow" class="window hidden" style="top: 60px; left: 160px; width: 420px;">
@@ -129,6 +133,30 @@
       <div class="explorer-bar">Recycle Bin</div>
       <div class="window-body">
         <p class="empty-bin">This folder is empty.</p>
+      </div>
+    </div>
+
+    <div id="browserWindow" class="window hidden" style="top: 50px; left: 180px; width: 640px;">
+      <div class="title-bar">
+        <div class="title-left">
+          <img src="assets/icons/browser.svg" alt="" class="title-icon">
+          <span>Edge Browser</span>
+        </div>
+        <div class="win-controls">
+          <button class="min-btn" title="Minimize">&#8212;</button>
+          <button class="max-btn" title="Maximize">&#9633;</button>
+          <button class="close-btn" title="Close">&#10005;</button>
+        </div>
+      </div>
+      <div class="browser-toolbar">
+        <button id="browserBackBtn" title="Back">&#8592;</button>
+        <button id="browserRefreshBtn" title="Refresh">&#8635;</button>
+        <button id="browserHomeBtn" title="Home">&#8962;</button>
+        <input type="text" id="browserUrl" value="https://en.wikipedia.org/wiki/Windows_10" placeholder="Enter URL...">
+        <button id="browserGoBtn">Go</button>
+      </div>
+      <div class="window-body browser-body">
+        <iframe id="browserFrame" src="https://en.wikipedia.org/wiki/Windows_10" title="Mini Browser"></iframe>
       </div>
     </div>
 
