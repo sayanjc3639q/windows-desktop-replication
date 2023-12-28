@@ -155,6 +155,11 @@
         <input type="text" id="browserUrl" value="https://en.wikipedia.org/wiki/Windows_10" placeholder="Enter URL...">
         <button id="browserGoBtn">Go</button>
       </div>
+      <div class="browser-bookmarks">
+        <button onclick="navigateTo('https://en.wikipedia.org/wiki/Windows_10')">Wikipedia</button>
+        <button onclick="navigateTo('https://example.com')">Example.com</button>
+        <button onclick="navigateTo('https://archive.org')">Archive.org</button>
+      </div>
       <div class="window-body browser-body">
         <iframe id="browserFrame" src="https://en.wikipedia.org/wiki/Windows_10" title="Mini Browser"></iframe>
       </div>

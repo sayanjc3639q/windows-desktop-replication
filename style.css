@@ -449,3 +449,25 @@ body {
   border: none;
   background-color: #fff;
 }
+
+.browser-bookmarks {
+  display: flex;
+  gap: 6px;
+  padding: 4px 10px;
+  background-color: #fafafa;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.browser-bookmarks button {
+  background: none;
+  border: none;
+  font-size: 12px;
+  color: #333;
+  padding: 3px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.browser-bookmarks button:hover {
+  background-color: #e6e6e6;
+}
