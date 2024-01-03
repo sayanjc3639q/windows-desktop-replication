@@ -227,3 +227,39 @@ browserRefreshBtn.addEventListener("click", function () {
 browserHomeBtn.addEventListener("click", function () {
   navigateTo("https://en.wikipedia.org/wiki/Windows_10");
 });
+
+// paint canvas drawing
+const paintCanvas = document.getElementById("paintCanvas");
+const paintCtx = paintCanvas.getContext("2d");
+const paintColor = document.getElementById("paintColor");
+const paintSize = document.getElementById("paintSize");
+const paintClearBtn = document.getElementById("paintClearBtn");
+
+let painting = false;
+
+paintCanvas.addEventListener("mousedown", function (e) {
+  painting = true;
+  paintCtx.beginPath();
+  paintCtx.moveTo(e.offsetX, e.offsetY);
+});
+
+paintCanvas.addEventListener("mousemove", function (e) {
+  if (!painting) return;
+  paintCtx.strokeStyle = paintColor.value;
+  paintCtx.lineWidth = paintSize.value;
+  paintCtx.lineCap = "round";
+  paintCtx.lineTo(e.offsetX, e.offsetY);
+  paintCtx.stroke();
+});
+
+paintCanvas.addEventListener("mouseup", function () {
+  painting = false;
+});
+
+paintCanvas.addEventListener("mouseleave", function () {
+  painting = false;
+});
+
+paintClearBtn.addEventListener("click", function () {
+  paintCtx.clearRect(0, 0, paintCanvas.width, paintCanvas.height);
+});
