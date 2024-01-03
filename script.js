@@ -263,3 +263,11 @@ paintCanvas.addEventListener("mouseleave", function () {
 paintClearBtn.addEventListener("click", function () {
   paintCtx.clearRect(0, 0, paintCanvas.width, paintCanvas.height);
 });
+
+// open sample text file in notepad
+function openDocFile(filename, content) {
+  const notepadText = document.getElementById("notepadText");
+  notepadText.value = content;
+  document.querySelector("#notepadWindow .title-left span").innerText = filename + " - Notepad";
+  openWindow("notepadWindow");
+}

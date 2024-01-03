@@ -500,3 +500,19 @@ body {
   display: block;
   cursor: crosshair;
 }
+
+/* documents list */
+.file-list {
+  list-style: none;
+}
+
+.file-list li {
+  padding: 8px 10px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.file-list li:hover {
+  background-color: #e8f3fc;
+}

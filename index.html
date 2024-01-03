@@ -33,6 +33,10 @@
         <img src="assets/icons/paint.svg" alt="Paint" class="icon-img">
         <span>Paint</span>
       </div>
+      <div class="icon" data-window="docsWindow">
+        <img src="assets/icons/folder.svg" alt="Documents" class="icon-img">
+        <span>Documents</span>
+      </div>
     </div>
 
     <div id="pcWindow" class="window hidden" style="top: 60px; left: 160px; width: 420px;">
@@ -188,6 +192,28 @@
       </div>
       <div class="window-body paint-body">
         <canvas id="paintCanvas" width="460" height="300"></canvas>
+      </div>
+    </div>
+
+    <div id="docsWindow" class="window hidden" style="top: 110px; left: 260px; width: 380px;">
+      <div class="title-bar">
+        <div class="title-left">
+          <img src="assets/icons/folder.svg" alt="" class="title-icon">
+          <span>Documents</span>
+        </div>
+        <div class="win-controls">
+          <button class="min-btn" title="Minimize">&#8212;</button>
+          <button class="max-btn" title="Maximize">&#9633;</button>
+          <button class="close-btn" title="Close">&#10005;</button>
+        </div>
+      </div>
+      <div class="explorer-bar">This PC &gt; Documents</div>
+      <div class="window-body">
+        <ul class="file-list">
+          <li onclick="openDocFile('todo.txt', '1. Finish Windows Desktop project\n2. Learn React\n3. Push code to GitHub')">todo.txt (1 KB)</li>
+          <li onclick="openDocFile('ideas.txt', 'Project ideas:\n- Weather App\n- Utility Hub\n- Windows 10 UI Clone')">ideas.txt (2 KB)</li>
+          <li onclick="openDocFile('readme.txt', 'Welcome to Windows 10 Desktop Clone!')">readme.txt (1 KB)</li>
+        </ul>
       </div>
     </div>
 
