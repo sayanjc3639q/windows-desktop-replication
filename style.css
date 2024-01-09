@@ -516,3 +516,37 @@ body {
 .file-list li:hover {
   background-color: #e8f3fc;
 }
+
+/* settings */
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+
+.setting-btn {
+  padding: 5px 10px;
+  border: 1px solid #ccc;
+  background-color: #f4f4f4;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.setting-btn:hover {
+  background-color: #e4e4e4;
+}
+
+#taskbar.light-taskbar {
+  background-color: rgba(240, 244, 248, 0.92);
+  color: #222;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+#taskbar.light-taskbar .task-btn {
+  background-color: rgba(0, 0, 0, 0.08);
+  color: #222;
+}

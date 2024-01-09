@@ -37,6 +37,10 @@
         <img src="assets/icons/folder.svg" alt="Documents" class="icon-img">
         <span>Documents</span>
       </div>
+      <div class="icon" data-window="settingsWindow">
+        <img src="assets/icons/settings.svg" alt="Settings" class="icon-img">
+        <span>Settings</span>
+      </div>
     </div>
 
     <div id="pcWindow" class="window hidden" style="top: 60px; left: 160px; width: 420px;">
@@ -214,6 +218,35 @@
           <li onclick="openDocFile('ideas.txt', 'Project ideas:\n- Weather App\n- Utility Hub\n- Windows 10 UI Clone')">ideas.txt (2 KB)</li>
           <li onclick="openDocFile('readme.txt', 'Welcome to Windows 10 Desktop Clone!')">readme.txt (1 KB)</li>
         </ul>
+      </div>
+    </div>
+
+    <div id="settingsWindow" class="window hidden" style="top: 90px; left: 310px; width: 380px;">
+      <div class="title-bar">
+        <div class="title-left">
+          <img src="assets/icons/settings.svg" alt="" class="title-icon">
+          <span>Settings</span>
+        </div>
+        <div class="win-controls">
+          <button class="min-btn" title="Minimize">&#8212;</button>
+          <button class="max-btn" title="Maximize">&#9633;</button>
+          <button class="close-btn" title="Close">&#10005;</button>
+        </div>
+      </div>
+      <div class="window-body">
+        <p class="section-label">Personalization</p>
+        <div class="setting-row">
+          <span>Taskbar Theme</span>
+          <button id="toggleTaskbarThemeBtn" class="setting-btn">Switch to Light</button>
+        </div>
+        <div class="setting-row">
+          <span>Wallpaper Fit</span>
+          <button id="toggleWallpaperFitBtn" class="setting-btn">Cover / Contain</button>
+        </div>
+        <div class="setting-row">
+          <span>System Info</span>
+          <span>Windows 10 Web Clone</span>
+        </div>
       </div>
     </div>
 
