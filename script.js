@@ -271,3 +271,26 @@ function openDocFile(filename, content) {
   document.querySelector("#notepadWindow .title-left span").innerText = filename + " - Notepad";
   openWindow("notepadWindow");
 }
+
+// settings toggles
+const taskbarEl = document.getElementById("taskbar");
+const desktopEl = document.getElementById("desktop");
+const toggleTaskbarThemeBtn = document.getElementById("toggleTaskbarThemeBtn");
+const toggleWallpaperFitBtn = document.getElementById("toggleWallpaperFitBtn");
+
+toggleTaskbarThemeBtn.addEventListener("click", function () {
+  taskbarEl.classList.toggle("light-taskbar");
+  if (taskbarEl.classList.contains("light-taskbar")) {
+    toggleTaskbarThemeBtn.innerText = "Switch to Dark";
+  } else {
+    toggleTaskbarThemeBtn.innerText = "Switch to Light";
+  }
+});
+
+toggleWallpaperFitBtn.addEventListener("click", function () {
+  if (desktopEl.style.backgroundSize === "contain") {
+    desktopEl.style.backgroundSize = "cover";
+  } else {
+    desktopEl.style.backgroundSize = "contain";
+  }
+});
