@@ -96,8 +96,10 @@ body {
   padding: 14px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  width: 96px;
+  flex-wrap: wrap;
+  gap: 14px 10px;
+  max-height: calc(100vh - 54px);
+  width: fit-content;
 }
 
 .icon {
@@ -109,6 +111,7 @@ body {
   cursor: pointer;
   padding: 6px 4px;
   border-radius: 4px;
+  width: 76px;
 }
 
 .icon:hover {
