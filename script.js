@@ -180,15 +180,73 @@ function calcEqual() {
   }
 }
 
-// mini browser
+// mini browser with tabs
 const browserUrl = document.getElementById("browserUrl");
 const browserFrame = document.getElementById("browserFrame");
 const browserGoBtn = document.getElementById("browserGoBtn");
 const browserBackBtn = document.getElementById("browserBackBtn");
 const browserRefreshBtn = document.getElementById("browserRefreshBtn");
 const browserHomeBtn = document.getElementById("browserHomeBtn");
+const browserTabsEl = document.getElementById("browserTabs");
+const newBrowserTabBtn = document.getElementById("newBrowserTabBtn");
 
-const browserHistory = ["https://en.wikipedia.org/wiki/Windows_10"];
+let browserTabs = [
+  { title: "Wikipedia", url: "https://en.wikipedia.org/wiki/Windows_10", history: ["https://en.wikipedia.org/wiki/Windows_10"] }
+];
+let activeTabIdx = 0;
+
+function renderBrowserTabs() {
+  const existing = browserTabsEl.querySelectorAll(".b-tab");
+  for (let i = 0; i < existing.length; i++) {
+    existing[i].remove();
+  }
+
+  for (let i = 0; i < browserTabs.length; i++) {
+    const tabDiv = document.createElement("div");
+    tabDiv.className = "b-tab" + (i === activeTabIdx ? " active" : "");
+
+    const span = document.createElement("span");
+    span.innerText = browserTabs[i].title;
+    tabDiv.appendChild(span);
+
+    if (browserTabs.length > 1) {
+      const closeTab = document.createElement("button");
+      closeTab.className = "tab-x";
+      closeTab.innerText = "x";
+      closeTab.onclick = function (e) {
+        e.stopPropagation();
+        browserTabs.splice(i, 1);
+        if (activeTabIdx >= browserTabs.length) {
+          activeTabIdx = browserTabs.length - 1;
+        }
+        loadActiveTab();
+      };
+      tabDiv.appendChild(closeTab);
+    }
+
+    tabDiv.onclick = function () {
+      activeTabIdx = i;
+      loadActiveTab();
+    };
+
+    browserTabsEl.insertBefore(tabDiv, newBrowserTabBtn);
+  }
+}
+
+function loadActiveTab() {
+  const tab = browserTabs[activeTabIdx];
+  browserUrl.value = tab.url;
+  browserFrame.src = tab.url;
+  renderBrowserTabs();
+}
+
+function getTabTitle(url) {
+  try {
+    return new URL(url).hostname.replace("www.", "");
+  } catch (e) {
+    return "Page";
+  }
+}
 
 function navigateTo(url) {
   let target = url.trim();
@@ -196,10 +254,24 @@ function navigateTo(url) {
   if (!target.startsWith("http://") && !target.startsWith("https://")) {
     target = "https://" + target;
   }
+  const tab = browserTabs[activeTabIdx];
+  tab.url = target;
+  tab.title = getTabTitle(target);
+  tab.history.push(target);
   browserUrl.value = target;
   browserFrame.src = target;
-  browserHistory.push(target);
+  renderBrowserTabs();
 }
+
+newBrowserTabBtn.addEventListener("click", function () {
+  browserTabs.push({
+    title: "New Tab",
+    url: "https://example.com",
+    history: ["https://example.com"]
+  });
+  activeTabIdx = browserTabs.length - 1;
+  loadActiveTab();
+});
 
 browserGoBtn.addEventListener("click", function () {
   navigateTo(browserUrl.value);
@@ -212,21 +284,25 @@ browserUrl.addEventListener("keydown", function (e) {
 });
 
 browserBackBtn.addEventListener("click", function () {
-  if (browserHistory.length > 1) {
-    browserHistory.pop();
-    const prev = browserHistory[browserHistory.length - 1];
-    browserUrl.value = prev;
-    browserFrame.src = prev;
+  const tab = browserTabs[activeTabIdx];
+  if (tab.history.length > 1) {
+    tab.history.pop();
+    const prev = tab.history[tab.history.length - 1];
+    tab.url = prev;
+    tab.title = getTabTitle(prev);
+    loadActiveTab();
   }
 });
 
 browserRefreshBtn.addEventListener("click", function () {
-  browserFrame.src = browserUrl.value;
+  browserFrame.src = browserTabs[activeTabIdx].url;
 });
 
 browserHomeBtn.addEventListener("click", function () {
   navigateTo("https://en.wikipedia.org/wiki/Windows_10");
 });
+
+renderBrowserTabs();
 
 // paint canvas drawing
 const paintCanvas = document.getElementById("paintCanvas");

@@ -407,6 +407,54 @@ body {
 }
 
 /* browser */
+.browser-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px 0 8px;
+  background-color: #dee1e6;
+  border-bottom: 1px solid #ccc;
+}
+
+.b-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background-color: #e9ecef;
+  border: 1px solid #ccc;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.b-tab.active {
+  background-color: #f3f3f3;
+  font-weight: 600;
+}
+
+.b-tab .tab-x {
+  background: none;
+  border: none;
+  font-size: 11px;
+  cursor: pointer;
+  color: #666;
+}
+
+.new-tab-btn {
+  padding: 3px 8px;
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.new-tab-btn:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
 .browser-toolbar {
   display: flex;
   align-items: center;
