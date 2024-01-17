@@ -189,6 +189,7 @@ const browserRefreshBtn = document.getElementById("browserRefreshBtn");
 const browserHomeBtn = document.getElementById("browserHomeBtn");
 const browserTabsEl = document.getElementById("browserTabs");
 const newBrowserTabBtn = document.getElementById("newBrowserTabBtn");
+const browserExternalLink = document.getElementById("browserExternalLink");
 
 let browserTabs = [
   { title: "Wikipedia", url: "https://en.wikipedia.org/wiki/Windows_10", history: ["https://en.wikipedia.org/wiki/Windows_10"] }
@@ -237,6 +238,7 @@ function loadActiveTab() {
   const tab = browserTabs[activeTabIdx];
   browserUrl.value = tab.url;
   browserFrame.src = tab.url;
+  browserExternalLink.href = tab.url;
   renderBrowserTabs();
 }
 
@@ -260,6 +262,7 @@ function navigateTo(url) {
   tab.history.push(target);
   browserUrl.value = target;
   browserFrame.src = target;
+  browserExternalLink.href = target;
   renderBrowserTabs();
 }
 
