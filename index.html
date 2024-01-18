@@ -41,6 +41,10 @@
         <img src="assets/icons/settings.svg" alt="Settings" class="icon-img">
         <span>Settings</span>
       </div>
+      <div class="icon" data-window="codeWindow">
+        <img src="assets/icons/vscode.svg" alt="Code Editor" class="icon-img">
+        <span>Code Editor</span>
+      </div>
     </div>
 
     <div id="pcWindow" class="window hidden" style="top: 60px; left: 160px; width: 420px;">
@@ -251,6 +255,38 @@
           <span>System Info</span>
           <span>Windows 10 Web Clone</span>
         </div>
+      </div>
+    </div>
+
+    <div id="codeWindow" class="window hidden" style="top: 60px; left: 200px; width: 680px;">
+      <div class="title-bar">
+        <div class="title-left">
+          <img src="assets/icons/vscode.svg" alt="" class="title-icon">
+          <span>Code Editor - index.html</span>
+        </div>
+        <div class="win-controls">
+          <button class="min-btn" title="Minimize">&#8212;</button>
+          <button class="max-btn" title="Maximize">&#9633;</button>
+          <button class="close-btn" title="Close">&#10005;</button>
+        </div>
+      </div>
+      <div class="code-toolbar">
+        <div class="code-tabs">
+          <button class="code-tab active" data-lang="html">index.html</button>
+          <button class="code-tab" data-lang="css">style.css</button>
+          <button class="code-tab" data-lang="js">script.js</button>
+        </div>
+        <div class="code-actions">
+          <button id="runCodeBtn" class="run-btn">Run &#9654;</button>
+          <button id="resetCodeBtn">Reset</button>
+        </div>
+      </div>
+      <div class="code-split">
+        <div class="code-editor-pane">
+          <div id="codeLineCount" class="code-status">Lines: 1</div>
+          <textarea id="codeInput" spellcheck="false"></textarea>
+        </div>
+        <iframe id="codePreview" title="Code Preview"></iframe>
       </div>
     </div>
 
