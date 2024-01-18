@@ -373,3 +373,50 @@ toggleWallpaperFitBtn.addEventListener("click", function () {
     desktopEl.style.backgroundSize = "contain";
   }
 });
+
+// code editor
+const codeInput = document.getElementById("codeInput");
+const codePreview = document.getElementById("codePreview");
+const codeTabs = document.querySelectorAll(".code-tab");
+
+const defaultCode = {
+  html: "<h2>Hello Windows!</h2>\n<p>Edit HTML, CSS, or JS and click Run.</p>\n<button id='demoBtn'>Click me</button>",
+  css: "body {\n  font-family: Arial, sans-serif;\n  padding: 16px;\n}\nh2 {\n  color: #0078d4;\n}",
+  js: "document.getElementById('demoBtn').onclick = function() {\n  alert('It works!');\n};"
+};
+
+let codeFiles = {
+  html: defaultCode.html,
+  css: defaultCode.css,
+  js: defaultCode.js
+};
+let activeLang = "html";
+
+codeInput.value = codeFiles[activeLang];
+
+function runCodePreview() {
+  codeFiles[activeLang] = codeInput.value;
+  const output =
+    "<!DOCTYPE html><html><head><style>" +
+    codeFiles.css +
+    "</style></head><body>" +
+    codeFiles.html +
+    "<script>" +
+    codeFiles.js +
+    "<\/script></body></html>";
+  codePreview.srcdoc = output;
+}
+
+for (let i = 0; i < codeTabs.length; i++) {
+  codeTabs[i].addEventListener("click", function () {
+    codeFiles[activeLang] = codeInput.value;
+    for (let j = 0; j < codeTabs.length; j++) {
+      codeTabs[j].classList.remove("active");
+    }
+    this.classList.add("active");
+    activeLang = this.getAttribute("data-lang");
+    codeInput.value = codeFiles[activeLang];
+  });
+}
+
+runCodePreview();
