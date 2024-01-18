@@ -378,6 +378,8 @@ toggleWallpaperFitBtn.addEventListener("click", function () {
 const codeInput = document.getElementById("codeInput");
 const codePreview = document.getElementById("codePreview");
 const codeTabs = document.querySelectorAll(".code-tab");
+const runCodeBtn = document.getElementById("runCodeBtn");
+const resetCodeBtn = document.getElementById("resetCodeBtn");
 
 const defaultCode = {
   html: "<h2>Hello Windows!</h2>\n<p>Edit HTML, CSS, or JS and click Run.</p>\n<button id='demoBtn'>Click me</button>",
@@ -418,5 +420,17 @@ for (let i = 0; i < codeTabs.length; i++) {
     codeInput.value = codeFiles[activeLang];
   });
 }
+
+runCodeBtn.addEventListener("click", runCodePreview);
+
+resetCodeBtn.addEventListener("click", function () {
+  codeFiles = {
+    html: defaultCode.html,
+    css: defaultCode.css,
+    js: defaultCode.js
+  };
+  codeInput.value = codeFiles[activeLang];
+  runCodePreview();
+});
 
 runCodePreview();
