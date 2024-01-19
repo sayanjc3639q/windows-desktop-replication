@@ -380,6 +380,12 @@ const codePreview = document.getElementById("codePreview");
 const codeTabs = document.querySelectorAll(".code-tab");
 const runCodeBtn = document.getElementById("runCodeBtn");
 const resetCodeBtn = document.getElementById("resetCodeBtn");
+const codeLineCount = document.getElementById("codeLineCount");
+
+function updateLineCount() {
+  const lines = codeInput.value.split("\n").length;
+  codeLineCount.innerText = "Lines: " + lines;
+}
 
 const defaultCode = {
   html: "<h2>Hello Windows!</h2>\n<p>Edit HTML, CSS, or JS and click Run.</p>\n<button id='demoBtn'>Click me</button>",
@@ -418,8 +424,21 @@ for (let i = 0; i < codeTabs.length; i++) {
     this.classList.add("active");
     activeLang = this.getAttribute("data-lang");
     codeInput.value = codeFiles[activeLang];
+    updateLineCount();
   });
 }
+
+codeInput.addEventListener("input", updateLineCount);
+
+codeInput.addEventListener("keydown", function (e) {
+  if (e.key === "Tab") {
+    e.preventDefault();
+    const start = this.selectionStart;
+    const end = this.selectionEnd;
+    this.value = this.value.substring(0, start) + "  " + this.value.substring(end);
+    this.selectionStart = this.selectionEnd = start + 2;
+  }
+});
 
 runCodeBtn.addEventListener("click", runCodePreview);
 
@@ -430,7 +449,9 @@ resetCodeBtn.addEventListener("click", function () {
     js: defaultCode.js
   };
   codeInput.value = codeFiles[activeLang];
+  updateLineCount();
   runCodePreview();
 });
 
+updateLineCount();
 runCodePreview();
