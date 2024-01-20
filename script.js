@@ -350,7 +350,7 @@ const docsBackBtn = document.getElementById("docsBackBtn");
 const newFileBtn = document.getElementById("newFileBtn");
 const newFolderBtn = document.getElementById("newFolderBtn");
 
-let fileSystem = {
+const defaultFS = {
   name: "Documents",
   type: "folder",
   children: [
@@ -359,6 +359,12 @@ let fileSystem = {
     { name: "readme.txt", type: "file", content: "Welcome to Windows 10 Desktop Clone!" }
   ]
 };
+
+let fileSystem = JSON.parse(localStorage.getItem("win_fs")) || defaultFS;
+
+function saveFileSystem() {
+  localStorage.setItem("win_fs", JSON.stringify(fileSystem));
+}
 
 let folderStack = [fileSystem];
 
@@ -408,6 +414,7 @@ newFileBtn.addEventListener("click", function () {
   const content = prompt("Enter file text (optional):") || "";
   const currentFolder = folderStack[folderStack.length - 1];
   currentFolder.children.push({ name: name.trim(), type: "file", content: content });
+  saveFileSystem();
   renderDocs();
 });
 
@@ -416,6 +423,7 @@ newFolderBtn.addEventListener("click", function () {
   if (!name || name.trim() === "") return;
   const currentFolder = folderStack[folderStack.length - 1];
   currentFolder.children.push({ name: name.trim(), type: "folder", children: [] });
+  saveFileSystem();
   renderDocs();
 });
 
