@@ -567,15 +567,53 @@ body {
 }
 
 /* documents list */
+.docs-toolbar {
+  display: flex;
+  gap: 6px;
+  padding: 6px 10px;
+  background-color: #f3f3f3;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.docs-toolbar button {
+  padding: 4px 10px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  border-radius: 3px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.docs-toolbar button:hover {
+  background-color: #e6e6e6;
+}
+
 .file-list {
   list-style: none;
 }
 
 .file-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   padding: 8px 10px;
   border-bottom: 1px solid #eee;
   cursor: pointer;
   font-size: 13px;
+}
+
+.file-item-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.file-item-actions button {
+  padding: 2px 6px;
+  font-size: 11px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  border-radius: 3px;
+  cursor: pointer;
 }
 
 .file-list li:hover {

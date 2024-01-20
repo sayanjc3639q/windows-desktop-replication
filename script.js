@@ -343,13 +343,83 @@ paintClearBtn.addEventListener("click", function () {
   paintCtx.clearRect(0, 0, paintCanvas.width, paintCanvas.height);
 });
 
-// open sample text file in notepad
+// documents file & folder manager
+const docsFileList = document.getElementById("docsFileList");
+const docsPathBar = document.getElementById("docsPathBar");
+const docsBackBtn = document.getElementById("docsBackBtn");
+const newFileBtn = document.getElementById("newFileBtn");
+const newFolderBtn = document.getElementById("newFolderBtn");
+
+let fileSystem = {
+  name: "Documents",
+  type: "folder",
+  children: [
+    { name: "todo.txt", type: "file", content: "1. Finish Windows Desktop project\n2. Learn React\n3. Push code to GitHub" },
+    { name: "ideas.txt", type: "file", content: "Project ideas:\n- Weather App\n- Utility Hub\n- Windows 10 UI Clone" },
+    { name: "readme.txt", type: "file", content: "Welcome to Windows 10 Desktop Clone!" }
+  ]
+};
+
+let folderStack = [fileSystem];
+
 function openDocFile(filename, content) {
   const notepadText = document.getElementById("notepadText");
   notepadText.value = content;
   document.querySelector("#notepadWindow .title-left span").innerText = filename + " - Notepad";
   openWindow("notepadWindow");
 }
+
+function renderDocs() {
+  const currentFolder = folderStack[folderStack.length - 1];
+  docsFileList.innerHTML = "";
+
+  if (currentFolder.children.length === 0) {
+    const emptyLi = document.createElement("li");
+    emptyLi.innerText = "This folder is empty.";
+    emptyLi.style.color = "#888";
+    docsFileList.appendChild(emptyLi);
+    return;
+  }
+
+  for (let i = 0; i < currentFolder.children.length; i++) {
+    const item = currentFolder.children[i];
+    const li = document.createElement("li");
+
+    const nameSpan = document.createElement("span");
+    nameSpan.innerText = (item.type === "folder" ? "[Folder] " : "[File] ") + item.name;
+    li.appendChild(nameSpan);
+
+    li.onclick = function () {
+      if (item.type === "folder") {
+        folderStack.push(item);
+        renderDocs();
+      } else {
+        openDocFile(item.name, item.content || "");
+      }
+    };
+
+    docsFileList.appendChild(li);
+  }
+}
+
+newFileBtn.addEventListener("click", function () {
+  const name = prompt("Enter file name (e.g. notes.txt):");
+  if (!name || name.trim() === "") return;
+  const content = prompt("Enter file text (optional):") || "";
+  const currentFolder = folderStack[folderStack.length - 1];
+  currentFolder.children.push({ name: name.trim(), type: "file", content: content });
+  renderDocs();
+});
+
+newFolderBtn.addEventListener("click", function () {
+  const name = prompt("Enter folder name:");
+  if (!name || name.trim() === "") return;
+  const currentFolder = folderStack[folderStack.length - 1];
+  currentFolder.children.push({ name: name.trim(), type: "folder", children: [] });
+  renderDocs();
+});
+
+renderDocs();
 
 // settings toggles
 const taskbarEl = document.getElementById("taskbar");

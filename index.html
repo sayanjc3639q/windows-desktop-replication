@@ -219,13 +219,14 @@
           <button class="close-btn" title="Close">&#10005;</button>
         </div>
       </div>
-      <div class="explorer-bar">This PC &gt; Documents</div>
+      <div class="explorer-bar" id="docsPathBar">This PC &gt; Documents</div>
+      <div class="docs-toolbar">
+        <button id="docsBackBtn" title="Up one folder">&#8593; Up</button>
+        <button id="newFileBtn">+ New File</button>
+        <button id="newFolderBtn">+ New Folder</button>
+      </div>
       <div class="window-body">
-        <ul class="file-list">
-          <li onclick="openDocFile('todo.txt', '1. Finish Windows Desktop project\n2. Learn React\n3. Push code to GitHub')">todo.txt (1 KB)</li>
-          <li onclick="openDocFile('ideas.txt', 'Project ideas:\n- Weather App\n- Utility Hub\n- Windows 10 UI Clone')">ideas.txt (2 KB)</li>
-          <li onclick="openDocFile('readme.txt', 'Welcome to Windows 10 Desktop Clone!')">readme.txt (1 KB)</li>
-        </ul>
+        <ul class="file-list" id="docsFileList"></ul>
       </div>
     </div>
 
