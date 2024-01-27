@@ -395,6 +395,34 @@ function renderDocs() {
     nameSpan.innerText = (item.type === "folder" ? "[Folder] " : "[File] ") + item.name;
     li.appendChild(nameSpan);
 
+    const actionsDiv = document.createElement("div");
+    actionsDiv.className = "file-item-actions";
+
+    const renameBtn = document.createElement("button");
+    renameBtn.innerText = "Rename";
+    renameBtn.onclick = function (e) {
+      e.stopPropagation();
+      const newName = prompt("Rename to:", item.name);
+      if (newName && newName.trim() !== "") {
+        item.name = newName.trim();
+        saveFileSystem();
+        renderDocs();
+      }
+    };
+
+    const delBtn = document.createElement("button");
+    delBtn.innerText = "Delete";
+    delBtn.onclick = function (e) {
+      e.stopPropagation();
+      currentFolder.children.splice(i, 1);
+      saveFileSystem();
+      renderDocs();
+    };
+
+    actionsDiv.appendChild(renameBtn);
+    actionsDiv.appendChild(delBtn);
+    li.appendChild(actionsDiv);
+
     li.onclick = function () {
       if (item.type === "folder") {
         folderStack.push(item);
