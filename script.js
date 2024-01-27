@@ -377,6 +377,13 @@ function openDocFile(filename, content) {
 
 function renderDocs() {
   const currentFolder = folderStack[folderStack.length - 1];
+  const pathNames = [];
+  for (let p = 0; p < folderStack.length; p++) {
+    pathNames.push(folderStack[p].name);
+  }
+  docsPathBar.innerText = "This PC > " + pathNames.join(" > ");
+  docsBackBtn.disabled = folderStack.length <= 1;
+
   docsFileList.innerHTML = "";
 
   if (currentFolder.children.length === 0) {
@@ -435,6 +442,13 @@ function renderDocs() {
     docsFileList.appendChild(li);
   }
 }
+
+docsBackBtn.addEventListener("click", function () {
+  if (folderStack.length > 1) {
+    folderStack.pop();
+    renderDocs();
+  }
+});
 
 newFileBtn.addEventListener("click", function () {
   const name = prompt("Enter file name (e.g. notes.txt):");
