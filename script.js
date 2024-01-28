@@ -314,6 +314,7 @@ const paintTool = document.getElementById("paintTool");
 const paintColor = document.getElementById("paintColor");
 const paintSize = document.getElementById("paintSize");
 const paintClearBtn = document.getElementById("paintClearBtn");
+const paintSaveBtn = document.getElementById("paintSaveBtn");
 
 let painting = false;
 let shapeStartX = 0;
@@ -373,6 +374,13 @@ paintCanvas.addEventListener("mouseleave", function () {
 
 paintClearBtn.addEventListener("click", function () {
   resetPaintCanvas();
+});
+
+paintSaveBtn.addEventListener("click", function () {
+  const link = document.createElement("a");
+  link.download = "drawing.png";
+  link.href = paintCanvas.toDataURL("image/png");
+  link.click();
 });
 
 // documents file & folder manager
