@@ -310,13 +310,25 @@ renderBrowserTabs();
 // paint canvas drawing
 const paintCanvas = document.getElementById("paintCanvas");
 const paintCtx = paintCanvas.getContext("2d");
+const paintTool = document.getElementById("paintTool");
 const paintColor = document.getElementById("paintColor");
 const paintSize = document.getElementById("paintSize");
 const paintClearBtn = document.getElementById("paintClearBtn");
 
 let painting = false;
 
+function resetPaintCanvas() {
+  paintCtx.fillStyle = "#ffffff";
+  paintCtx.fillRect(0, 0, paintCanvas.width, paintCanvas.height);
+}
+resetPaintCanvas();
+
 paintCanvas.addEventListener("mousedown", function (e) {
+  if (paintTool.value === "fill") {
+    paintCtx.fillStyle = paintColor.value;
+    paintCtx.fillRect(0, 0, paintCanvas.width, paintCanvas.height);
+    return;
+  }
   painting = true;
   paintCtx.beginPath();
   paintCtx.moveTo(e.offsetX, e.offsetY);
@@ -324,7 +336,7 @@ paintCanvas.addEventListener("mousedown", function (e) {
 
 paintCanvas.addEventListener("mousemove", function (e) {
   if (!painting) return;
-  paintCtx.strokeStyle = paintColor.value;
+  paintCtx.strokeStyle = paintTool.value === "eraser" ? "#ffffff" : paintColor.value;
   paintCtx.lineWidth = paintSize.value;
   paintCtx.lineCap = "round";
   paintCtx.lineTo(e.offsetX, e.offsetY);
@@ -340,7 +352,7 @@ paintCanvas.addEventListener("mouseleave", function () {
 });
 
 paintClearBtn.addEventListener("click", function () {
-  paintCtx.clearRect(0, 0, paintCanvas.width, paintCanvas.height);
+  resetPaintCanvas();
 });
 
 // documents file & folder manager

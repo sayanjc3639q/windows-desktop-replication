@@ -198,8 +198,13 @@
         </div>
       </div>
       <div class="paint-toolbar">
+        <select id="paintTool">
+          <option value="brush">Brush</option>
+          <option value="eraser">Eraser</option>
+          <option value="fill">Fill</option>
+        </select>
         <label>Color: <input type="color" id="paintColor" value="#000000"></label>
-        <label>Size: <input type="range" id="paintSize" min="1" max="20" value="4"></label>
+        <label>Size: <input type="range" id="paintSize" min="1" max="24" value="4"></label>
         <button id="paintClearBtn">Clear</button>
       </div>
       <div class="window-body paint-body">

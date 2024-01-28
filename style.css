@@ -541,10 +541,18 @@ body {
 .paint-toolbar {
   display: flex;
   align-items: center;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 10px;
   padding: 6px 12px;
   background-color: #f3f3f3;
   border-bottom: 1px solid #ddd;
+  font-size: 12px;
+}
+
+.paint-toolbar select {
+  padding: 3px 6px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
   font-size: 12px;
 }
 
