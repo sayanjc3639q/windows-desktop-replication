@@ -316,6 +316,8 @@ const paintSize = document.getElementById("paintSize");
 const paintClearBtn = document.getElementById("paintClearBtn");
 
 let painting = false;
+let shapeStartX = 0;
+let shapeStartY = 0;
 
 function resetPaintCanvas() {
   paintCtx.fillStyle = "#ffffff";
@@ -330,12 +332,17 @@ paintCanvas.addEventListener("mousedown", function (e) {
     return;
   }
   painting = true;
-  paintCtx.beginPath();
-  paintCtx.moveTo(e.offsetX, e.offsetY);
+  shapeStartX = e.offsetX;
+  shapeStartY = e.offsetY;
+  if (paintTool.value === "brush" || paintTool.value === "eraser") {
+    paintCtx.beginPath();
+    paintCtx.moveTo(e.offsetX, e.offsetY);
+  }
 });
 
 paintCanvas.addEventListener("mousemove", function (e) {
   if (!painting) return;
+  if (paintTool.value !== "brush" && paintTool.value !== "eraser") return;
   paintCtx.strokeStyle = paintTool.value === "eraser" ? "#ffffff" : paintColor.value;
   paintCtx.lineWidth = paintSize.value;
   paintCtx.lineCap = "round";
@@ -343,7 +350,20 @@ paintCanvas.addEventListener("mousemove", function (e) {
   paintCtx.stroke();
 });
 
-paintCanvas.addEventListener("mouseup", function () {
+paintCanvas.addEventListener("mouseup", function (e) {
+  if (!painting) return;
+  if (paintTool.value === "rect") {
+    paintCtx.strokeStyle = paintColor.value;
+    paintCtx.lineWidth = paintSize.value;
+    paintCtx.strokeRect(shapeStartX, shapeStartY, e.offsetX - shapeStartX, e.offsetY - shapeStartY);
+  } else if (paintTool.value === "circle") {
+    const r = Math.hypot(e.offsetX - shapeStartX, e.offsetY - shapeStartY);
+    paintCtx.strokeStyle = paintColor.value;
+    paintCtx.lineWidth = paintSize.value;
+    paintCtx.beginPath();
+    paintCtx.arc(shapeStartX, shapeStartY, r, 0, Math.PI * 2);
+    paintCtx.stroke();
+  }
   painting = false;
 });
 
