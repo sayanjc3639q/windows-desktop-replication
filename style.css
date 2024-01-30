@@ -717,6 +717,10 @@ body {
   height: 360px;
 }
 
+.window.maximized .code-split {
+  height: calc(100vh - 115px);
+}
+
 .code-editor-pane {
   width: 55%;
   display: flex;
